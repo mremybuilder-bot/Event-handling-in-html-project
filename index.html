@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Haunted Tale</title>
+  <style>
+    body {
+      background-color: black;
+      color: crimson;
+      font-family: 'Creepster', cursive;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 3em;
+      text-shadow: 0 0 10px red;
+    }
+    p {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      background-color: crimson;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: darkred;
+    }
+  </style>
+</head>
+<body>
+  <h1>The Haunted Tale</h1>
+  <p id="story-part-1">It was a dark and stormy night. The wind howled through the trees, and the shadows seemed to move on their own...</p>
+  <p id="story-part-2" class="hidden">Suddenly, a loud knock echoed through the empty house. You hesitated, your heart pounding, as the door creaked open by itself...</p>
+  <p id="story-part-3" class="hidden">A shadowy figure emerged, whispering your name. You tried to scream, but no sound came out...</p>
+  <button onclick="revealNext()">Continue...</button>
+
+  <script>
+    let currentPart = 1;
+
+    function revealNext() {
+      const currentParagraph = document.getElementById(`story-part-${currentPart}`);
+      const nextParagraph = document.getElementById(`story-part-${currentPart + 1}`);
+
+      if (nextParagraph) {
+        currentParagraph.classList.add('hidden');
+        nextParagraph.classList.remove('hidden');
+        currentPart++;
+      } else {
+        alert("The end... or is it?");
+      }
+    }
+  </script>
+</body>
+</html>
